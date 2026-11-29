@@ -87,12 +87,14 @@
   .note p{font-size:14px;color:var(--gray)}
   .note code{background:#fff;border:1px solid var(--line);padding:2px 6px;border-radius:4px;font-size:13px}
 
-  /* FAQ */
-  .faq{max-width:720px;margin:0 auto}
-  .qa{border-bottom:1px solid var(--line);padding:18px 0}
-  .qa:last-child{border-bottom:0}
-  .qa h4{font-size:15px;margin-bottom:6px}
-  .qa p{font-size:14px;color:var(--gray)}
+  /* 商务合作 */
+  .contact{max-width:620px;margin:0 auto}
+  .contact-box{border:1px solid var(--line);border-radius:14px;padding:36px 28px;background:var(--soft);text-align:center}
+  .contact-box h3{font-size:20px;margin-bottom:8px}
+  .contact-box p{font-size:14px;color:var(--gray);margin-bottom:24px}
+  .contact-mail{display:inline-flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 24px;font-size:17px;font-weight:700;transition:.15s}
+  .contact-mail span{font-size:11px;font-weight:700;letter-spacing:1px;color:#fff;background:var(--red);border-radius:4px;padding:3px 6px}
+  .contact-mail:hover{border-color:var(--red);color:var(--red)}
 
   footer{padding:32px 0 48px;text-align:center;color:var(--gray);font-size:13px;border-top:1px solid var(--line)}
 
@@ -115,7 +117,7 @@
     <nav class="nav-links">
       <a href="#features">功能</a>
       <a href="#install">安装</a>
-      <a href="#faq">常见问题</a>
+      <a href="#contact">商务合作</a>
     </nav>
   </div>
 </header>
@@ -212,20 +214,14 @@
     </div>
   </section>
 
-  <section>
-    <h2 class="sec-title">几个你可能在意的点</h2>
-    <div class="faq">
-      <div class="qa">
-        <h4>我的 PPT 内容会被上传吗？</h4>
-        <p>不会。拆页、另存、导 PDF 全部在本机完成，文档不经任何服务器。</p>
-      </div>
-      <div class="qa">
-        <h4>需要登录或付费吗？</h4>
-        <p>不需要。没有账号体系，装上就能用，也没有功能锁。</p>
-      </div>
-      <div class="qa">
-        <h4>怎么卸载？</h4>
-        <p>控制面板 → 程序和功能 → 找到「PPT 页面另存助手」→ 卸载。</p>
+  <section id="contact">
+    <h2 class="sec-title">商务合作</h2>
+    <p class="sec-desc">产品反馈、定制需求、商务合作，欢迎来信</p>
+    <div class="contact">
+      <div class="contact-box">
+        <h3>直接发邮件给我</h3>
+        <p>工作日一般 24 小时内回复</p>
+        <a class="contact-mail" href="mailto:forrestliu@live.cn"><span>EMAIL</span> forrestliu@live.cn</a>
       </div>
     </div>
   </section>
