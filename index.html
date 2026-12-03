@@ -221,7 +221,8 @@
       <div class="contact-box">
         <h3>直接发邮件给我</h3>
         <p>工作日一般 24 小时内回复</p>
-        <a class="contact-mail" href="mailto:forrestliu@live.cn"><span>EMAIL</span> forrestliu@live.cn</a>
+        <a class="contact-mail" id="contactMail" href="#"><span>EMAIL</span> <span id="contactMailText">加载中…</span></a>
+        <noscript><p style="margin-top:12px;font-size:13px;color:var(--gray)">请启用 JavaScript 以查看邮箱地址</p></noscript>
       </div>
     </div>
   </section>
@@ -230,6 +231,20 @@
 <footer>
   PPT 页面另存助手 · 为天天跟 PPT 打交道的人而生
 </footer>
+
+<script>
+/* 邮箱防爬：源码里不放明文，运行时由字符码还原并写入 mailto 链接 */
+(function () {
+  var key = 90;
+  var codes = [52,57,116,63,44,51,54,26,47,51,54,46,41,63,40,40,53,60];
+  var mail = '';
+  for (var i = codes.length - 1; i >= 0; i--) mail += String.fromCharCode(codes[i] ^ key);
+  var link = document.getElementById('contactMail');
+  if (!link) return;
+  link.href = 'mailto:' + mail;
+  document.getElementById('contactMailText').textContent = mail;
+})();
+</script>
 
 </body>
 </html>
