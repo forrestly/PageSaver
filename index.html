@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>PPT 页面另存助手 — 选中的页面，一键成文件</title>
 <meta name="description" content="PowerPoint 插件：在左侧缩略图选中页面，右键另存为独立 PPTX / PDF，或直接进 Outlook 草稿。免费、本地处理、不上传文档。">
+<link rel="canonical" href="https://forrestly.gitee.io/PageSaver/">
 <style>
   :root{
     --ink:#231F20; --red:#E20000; --red-dark:#B80000;
@@ -39,6 +40,8 @@
   .btn-ghost{border:1px solid var(--line);color:var(--ink)}
   .btn-ghost:hover{border-color:var(--ink)}
   .meta{margin-top:18px;font-size:13px;color:var(--gray)}
+  .mirror{margin-top:8px;font-size:13px;color:var(--gray)}
+  .mirror a{color:var(--accent);text-decoration:underline}
 
   /* 示意图 */
   .showcase{padding:8px 0 64px}
@@ -135,6 +138,7 @@
       <a class="btn btn-ghost" href="#features">看看怎么用</a>
     </div>
     <div class="meta">支持 PowerPoint 2016 及更高版本 · Windows · 无需注册登录</div>
+    <p class="mirror" id="mirror" hidden><span>下载不畅？</span><a id="mirrorLink" href="#">备用通道（GitHub）</a></p>
   </section>
 
   <section class="showcase" style="border-top:0;padding-top:0">
@@ -224,7 +228,7 @@
       <div class="contact-box">
         <h3>直接发邮件给我</h3>
         <p>工作日一般 24 小时内回复</p>
-        <div class="contact-mail"><span>EMAIL</span> forrestliu#live.cn</div>
+        <div class="contact-mail"><span>EMAIL</span> pagesaver#163.com</div>
         <p class="mail-hint">复制后把 # 换成 @ 即可</p>
       </div>
     </div>
@@ -279,6 +283,8 @@
     "直接发邮件给我": "Email me directly",
     "工作日一般 24 小时内回复": "Usually replies within 24 hours on weekdays",
     "复制后把 # 换成 @ 即可": "Copy it and replace # with @",
+    "下载不畅？": "Download slow?",
+    "备用通道（GitHub）": "Mirror (GitHub)",
     "PPT 页面另存助手 · 为天天跟 PPT 打交道的人而生": "PPT Page Saver · Built for people who live in PowerPoint"
   };
   var TITLE_EN = "PPT Page Saver — Turn selected slides into files";
@@ -290,6 +296,19 @@
   var download = document.querySelector('.btn-primary');
   var setupCode = document.querySelector('#install code');
   var btn = document.getElementById('langToggle');
+  var MIRROR_BASE = 'https://forrestly.github.io/PageSaver/';
+  var mirrorBox = document.getElementById('mirror');
+  var mirrorLink = document.getElementById('mirrorLink');
+
+  // Gitee Pages 与 GitHub Pages 内容一致；从 Gitee 访问时给一条 GitHub 备用下载，
+  // 万一 Gitee 对大文件限流或页面没更新，用户还有路可走。
+  function updateMirror(en) {
+    if (!mirrorBox || !mirrorLink) return;
+    if (location.hostname.indexOf('gitee') === -1) return;
+    mirrorLink.href = MIRROR_BASE + 'installer/PptPageSaver-Setup-1.0.0.9' +
+      (en ? '-en' : '') + '.exe';
+    mirrorBox.hidden = false;
+  }
 
   function walk(node, fn) {
     if (node.nodeType === 3) fn(node);
@@ -315,6 +334,7 @@
       ? 'PptPageSaver-Setup-1.0.0.9-en.exe'
       : 'PptPageSaver-Setup-1.0.0.9.exe';
     btn.textContent = en ? '中文' : 'EN';
+    updateMirror(en);
     try { localStorage.setItem('pps-lang', lang); } catch (e) {}
   }
 
