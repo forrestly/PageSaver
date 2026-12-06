@@ -2,10 +2,13 @@
 ; 部署文件由 Build-Inno.ps1 准备到 Installer\ 目录后，用 ISCC 编译本文件
 
 #define MyAppName "PPT 页面另存助手"
-#define MyAppVersion "1.0.0.2"
+#define MyAppVersion "1.0.0.3"
 #define MyAppPublisher "Forre"
 #define MyAddinKey "Software\Microsoft\Office\PowerPoint\Addins\PptPageSaver"
 #define MyAppId "{{8C4F6E1A-9B2D-4E7F-A3C5-6D8E0F1B2A90}}"
+#define MyInclusionKey "Software\Microsoft\VSTO\Security\Inclusion\8C4F6E1A-9B2D-4E7F-A3C5-6D8E0F1B2A90"
+; 与 .vsto 里 StrongNameSignature 的 RSAKeyValue 一致，VSTO 信任列表需要
+#define MyPublicKey "<RSAKeyValue><Modulus>y3EROhk9w/OMB7Pwf3+nRG4d/+Em7t0KGi+6CPtcoAdbdCFRbxU1YtKX331Wu411xWB51sy50m/ygr4iSmnaGzw48q2hWVOGqFUU9uPw3TJwLMLVRiJPnE9nBLr3U5VengT4tu1auyR0qnh4BO5fH9uP5X7u8FmCcdWjk064s6k=</Modulus><Exponent>AQAB</Exponent></RSAKeyValue>"
 
 [Setup]
 AppId={#MyAppId}
@@ -16,7 +19,7 @@ AppPublisher={#MyAppPublisher}
 DefaultDirName={autopf}\PptPageSaver
 DefaultGroupName={#MyAppName}
 OutputDir=..\installer
-OutputBaseFilename=PptPageSaver-Setup-1.0.0.2
+OutputBaseFilename=PptPageSaver-Setup-1.0.0.3
 Compression=lzma2/max
 SolidCompression=yes
 PrivilegesRequired=lowest
@@ -41,7 +44,8 @@ Source: "Installer\vstor_redist.exe"; DestDir: "{app}"; Flags: ignoreversion
 Root: HKCU; Subkey: "{#MyAddinKey}"; ValueType: string; ValueName: "FriendlyName"; ValueData: "{#MyAppName}"; Flags: uninsdeletekey
 Root: HKCU; Subkey: "{#MyAddinKey}"; ValueType: string; ValueName: "Description"; ValueData: "选中幻灯片，右键另存为 PPTX / PDF 或发邮件"; Flags: uninsdeletevalue
 Root: HKCU; Subkey: "{#MyAddinKey}"; ValueType: dword; ValueName: "LoadBehavior"; ValueData: "3"; Flags: uninsdeletevalue
-Root: HKCU; Subkey: "{#MyAddinKey}"; ValueType: string; ValueName: "Manifest"; ValueData: "file:///{app}/PptPageSaver.vsto|vstolocal"; Flags: uninsdeletevalue
+; Manifest 与 VSTO 信任项在 [Code] 里写：必须把 {app} 的反斜杠换成正斜杠，
+; 否则 VSTO 解析 file URI 时会把 .vsto 文件名吃掉，且自签名清单不在信任列表会被拒。
 
 [Run]
 ; VSTO Runtime：注册表里有就不装，缺了才静默装（离线内置）
@@ -85,7 +89,33 @@ begin
     ewWaitUntilTerminated, InstallResult);
 end;
 
+// 写 Manifest（正斜杠 file URI）+ VSTO 信任列表项
+procedure WriteVstoDeployment;
+var
+  AppDir, Uri: String;
+begin
+  AppDir := ExpandConstant('{app}');
+  StringChange(AppDir, '\', '/');            // C:\a\b -> C:/a/b
+  Uri := 'file:///' + AppDir + '/PptPageSaver.vsto';
+
+  RegWriteStringValue(HKCU, '{#MyAddinKey}', 'Manifest', Uri + '|vstolocal');
+  RegWriteStringValue(HKCU, '{#MyInclusionKey}', 'Url', Uri);
+  RegWriteStringValue(HKCU, '{#MyInclusionKey}', 'PublicKey', '{#MyPublicKey}');
+end;
+
+// 卸载时清掉信任项
+procedure RemoveVstoTrust;
+begin
+  RegDeleteKeyIncludingSubkeys(HKCU, '{#MyInclusionKey}');
+end;
+
 procedure CurStepChanged(CurStep: TSetupStep);
 begin
   if CurStep = ssInstall then UninstallLegacyClickOnce;
+  if CurStep = ssPostInstall then WriteVstoDeployment;
+end;
+
+procedure CurUninstallStepChanged(CurUninstallStep: TUninstallStep);
+begin
+  if CurUninstallStep = usPostUninstall then RemoveVstoTrust;
 end;
