@@ -2,7 +2,7 @@
 ; 部署文件由 Build-Inno.ps1 准备到 Installer\ 目录后，用 ISCC 编译本文件
 
 #define MyAppName "PPT 页面另存助手"
-#define MyAppVersion "1.0.0.4"
+#define MyAppVersion "1.0.0.5"
 #define MyAppPublisher "Forre"
 #define MyAddinKey "Software\Microsoft\Office\PowerPoint\Addins\PptPageSaver"
 #define MyAppId "{{8C4F6E1A-9B2D-4E7F-A3C5-6D8E0F1B2A90}}"
@@ -19,7 +19,7 @@ AppPublisher={#MyAppPublisher}
 DefaultDirName={autopf}\PptPageSaver
 DefaultGroupName={#MyAppName}
 OutputDir=..\installer
-OutputBaseFilename=PptPageSaver-Setup-1.0.0.4
+OutputBaseFilename=PptPageSaver-Setup-1.0.0.5
 Compression=lzma2/max
 SolidCompression=yes
 PrivilegesRequired=lowest
