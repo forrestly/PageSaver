@@ -40,8 +40,6 @@
   .btn-ghost{border:1px solid var(--line);color:var(--ink)}
   .btn-ghost:hover{border-color:var(--ink)}
   .meta{margin-top:18px;font-size:13px;color:var(--gray)}
-  .mirror{margin-top:8px;font-size:13px;color:var(--gray)}
-  .mirror a{color:var(--accent);text-decoration:underline}
 
   /* 示意图 */
   .showcase{padding:8px 0 64px}
@@ -134,11 +132,10 @@
     <h1>在 PowerPoint 里，<br>把选中的页面<em>一键成文件</em></h1>
     <p>左侧缩略图选中几页，右键「另存」。独立 PPTX、PDF，或直接进 Outlook 草稿——不用另存整个文件再删页面。</p>
     <div class="cta">
-      <a class="btn btn-primary" href="installer/PptPageSaver-Setup-1.0.0.9.exe">下载安装 (离线完整包 · 39MB)</a>
+      <a class="btn btn-primary" href="installer/PptPageSaver-1.0.0.9-zh-lite.zip">下载安装 (Windows · 1.5MB)</a>
       <a class="btn btn-ghost" href="#features">看看怎么用</a>
     </div>
     <div class="meta">支持 PowerPoint 2016 及更高版本 · Windows · 无需注册登录</div>
-    <p class="mirror" id="mirror" hidden><span>下载不畅？</span><a id="mirrorLink" href="#">备用通道（GitHub）</a></p>
   </section>
 
   <section class="showcase" style="border-top:0;padding-top:0">
@@ -203,12 +200,12 @@
     <p class="sec-desc">一分钟搞定，装完重开一次 PowerPoint 即可</p>
     <div class="steps">
       <div class="step">
-        <h4>下载安装包</h4>
-        <p>下载离线安装包（约 39MB），插件和 VSTO 运行库都已在里面，安装全程不用联网。</p>
+        <h4>下载并解压</h4>
+        <p>下载压缩包（约 1.5MB），右键选「全部解压」。装过 Office 的电脑已自带所需运行时，不用另外下载。</p>
       </div>
       <div class="step">
         <h4>双击安装</h4>
-        <p>双击 <code>PptPageSaver-Setup-1.0.0.9.exe</code>。看到「发布者无法验证」时点「更多信息」→「仍要运行」，原因见下方说明。</p>
+        <p>双击 <code>PptPageSaver-Setup-1.0.0.9-lite.exe</code>。若 Windows 提示「发布者无法验证」，点「更多信息」→「仍要运行」。</p>
       </div>
       <div class="step">
         <h4>右键就能用</h4>
@@ -252,7 +249,7 @@
     "把选中的页面": "turn selected slides",
     "一键成文件": "into files",
     "左侧缩略图选中几页，右键「另存」。独立 PPTX、PDF，或直接进 Outlook 草稿——不用另存整个文件再删页面。": "Select a few slides in the thumbnail pane and right-click Save As. Get a standalone PPTX or PDF, or an Outlook draft — no need to save the whole deck and delete pages.",
-    "下载安装 (离线完整包 · 39MB)": "Download installer (offline bundle · 39MB)",
+    "下载安装 (Windows · 1.5MB)": "Download (Windows · 1.5MB)",
     "看看怎么用": "See how it works",
     "支持 PowerPoint 2016 及更高版本 · Windows · 无需注册登录": "PowerPoint 2016 or newer · Windows · No sign-up required",
     "项目进展汇报": "Project Status Review",
@@ -271,10 +268,10 @@
     "自动在 Outlook 里新建草稿，附上 PPTX 和 PDF。你检查收件人和正文后再决定何时发送——插件绝不替你发信。": "Creates a new Outlook draft with both PPTX and PDF attached. You review recipients and body, then send when ready — the add-in never sends mail for you.",
     "三步装好": "Install in three steps",
     "一分钟搞定，装完重开一次 PowerPoint 即可": "Takes a minute. Restart PowerPoint once after installing.",
-    "下载安装包": "Download the installer",
-    "下载离线安装包（约 39MB），插件和 VSTO 运行库都已在里面，安装全程不用联网。": "Download the offline bundle (~39MB). The add-in and VSTO runtime are included — no internet needed during setup.",
+    "下载并解压": "Download and unzip",
+    "下载压缩包（约 1.5MB），右键选「全部解压」。装过 Office 的电脑已自带所需运行时，不用另外下载。": "Download the archive (~1.5MB) and choose Extract All. A PC that already has Office includes the required runtime — nothing else to install.",
     "双击": "Double-click",
-    "。看到「发布者无法验证」时点「更多信息」→「仍要运行」，原因见下方说明。": ". If Windows warns that the publisher is unknown, click More info → Run anyway. See the note below.",
+    "。若 Windows 提示「发布者无法验证」，点「更多信息」→「仍要运行」。": ". If Windows warns that the publisher is unknown, click More info → Run anyway.",
     "右键就能用": "Right-click and go",
     "重开一次 PowerPoint，在左侧缩略图上右键，菜单最前面就是「另存」。以后升级直接双击新版安装包覆盖即可，不用卸载。": "Restart PowerPoint, right-click a thumbnail, and Save As is at the top of the menu. To upgrade later, just run the new installer — no uninstall needed.",
     "关于「发布者无法验证」警告": "About the \"unknown publisher\" warning",
@@ -283,8 +280,6 @@
     "直接发邮件给我": "Email me directly",
     "工作日一般 24 小时内回复": "Usually replies within 24 hours on weekdays",
     "复制后把 # 换成 @ 即可": "Copy it and replace # with @",
-    "下载不畅？": "Download slow?",
-    "备用通道（GitHub）": "Mirror (GitHub)",
     "PPT 页面另存助手 · 为天天跟 PPT 打交道的人而生": "PPT Page Saver · Built for people who live in PowerPoint"
   };
   var TITLE_EN = "PPT Page Saver — Turn selected slides into files";
@@ -296,19 +291,6 @@
   var download = document.querySelector('.btn-primary');
   var setupCode = document.querySelector('#install code');
   var btn = document.getElementById('langToggle');
-  var MIRROR_BASE = 'https://forrestly.github.io/PageSaver/';
-  var mirrorBox = document.getElementById('mirror');
-  var mirrorLink = document.getElementById('mirrorLink');
-
-  // Gitee Pages 与 GitHub Pages 内容一致；从 Gitee 访问时给一条 GitHub 备用下载，
-  // 万一 Gitee 对大文件限流或页面没更新，用户还有路可走。
-  function updateMirror(en) {
-    if (!mirrorBox || !mirrorLink) return;
-    if (location.hostname.indexOf('gitee') === -1) return;
-    mirrorLink.href = MIRROR_BASE + 'installer/PptPageSaver-Setup-1.0.0.9' +
-      (en ? '-en' : '') + '.exe';
-    mirrorBox.hidden = false;
-  }
 
   function walk(node, fn) {
     if (node.nodeType === 3) fn(node);
@@ -328,13 +310,12 @@
     document.title = en ? TITLE_EN : TITLE_ZH;
     if (DESC_META) DESC_META.content = en ? DESC_EN : DESC_ZH;
     if (download) download.href = en
-      ? 'installer/PptPageSaver-Setup-1.0.0.9-en.exe'
-      : 'installer/PptPageSaver-Setup-1.0.0.9.exe';
+      ? 'installer/PptPageSaver-1.0.0.9-en-lite.zip'
+      : 'installer/PptPageSaver-1.0.0.9-zh-lite.zip';
     if (setupCode) setupCode.textContent = en
-      ? 'PptPageSaver-Setup-1.0.0.9-en.exe'
-      : 'PptPageSaver-Setup-1.0.0.9.exe';
+      ? 'PptPageSaver-Setup-1.0.0.9-en-lite.exe'
+      : 'PptPageSaver-Setup-1.0.0.9-lite.exe';
     btn.textContent = en ? '中文' : 'EN';
-    updateMirror(en);
     try { localStorage.setItem('pps-lang', lang); } catch (e) {}
   }
 
