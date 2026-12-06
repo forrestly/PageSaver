@@ -23,6 +23,8 @@
   .brand-mark{width:28px;height:28px;background:var(--red);border-radius:6px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;font-weight:700}
   .nav-links{display:flex;gap:24px;font-size:14px;color:var(--gray)}
   .nav-links a:hover{color:var(--red)}
+  .lang-toggle{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:6px;padding:5px 12px;font-size:12px;font-weight:700;cursor:pointer;min-width:48px}
+  .lang-toggle:hover{border-color:var(--red);color:var(--red)}
 
   /* Hero */
   .hero{padding:72px 0 56px;text-align:center}
@@ -118,6 +120,7 @@
       <a href="#features">功能</a>
       <a href="#install">安装</a>
       <a href="#contact">商务合作</a>
+      <button id="langToggle" class="lang-toggle" type="button" aria-label="Switch language">EN</button>
     </nav>
   </div>
 </header>
@@ -128,7 +131,7 @@
     <h1>在 PowerPoint 里，<br>把选中的页面<em>一键成文件</em></h1>
     <p>左侧缩略图选中几页，右键「另存」。独立 PPTX、PDF，或直接进 Outlook 草稿——不用另存整个文件再删页面。</p>
     <div class="cta">
-      <a class="btn btn-primary" href="installer/PptPageSaver-Setup-1.0.0.5.exe">下载安装 (离线完整包 · 39MB)</a>
+      <a class="btn btn-primary" href="installer/PptPageSaver-Setup-1.0.0.8.exe">下载安装 (离线完整包 · 39MB)</a>
       <a class="btn btn-ghost" href="#features">看看怎么用</a>
     </div>
     <div class="meta">支持 PowerPoint 2016 及更高版本 · Windows · 无需注册登录</div>
@@ -201,7 +204,7 @@
       </div>
       <div class="step">
         <h4>双击安装</h4>
-        <p>双击 <code>PptPageSaver-Setup-1.0.0.5.exe</code>。看到「发布者无法验证」时点「更多信息」→「仍要运行」，原因见下方说明。</p>
+        <p>双击 <code>PptPageSaver-Setup-1.0.0.8.exe</code>。看到「发布者无法验证」时点「更多信息」→「仍要运行」，原因见下方说明。</p>
       </div>
       <div class="step">
         <h4>右键就能用</h4>
@@ -232,5 +235,101 @@
   PPT 页面另存助手 · 为天天跟 PPT 打交道的人而生
 </footer>
 
+<script>
+(function () {
+  // 语言切换：只替换文本节点，HTML 结构保持一份，避免维护两套页面。
+  var DICT = {
+    "PPT 页面另存助手": "PPT Page Saver",
+    "功能": "Features",
+    "安装": "Install",
+    "商务合作": "Contact",
+    "免费 · 本地处理 · 文档不上传": "Free · Local processing · Files never uploaded",
+    "在 PowerPoint 里，": "In PowerPoint,",
+    "把选中的页面": "turn selected slides",
+    "一键成文件": "into files",
+    "左侧缩略图选中几页，右键「另存」。独立 PPTX、PDF，或直接进 Outlook 草稿——不用另存整个文件再删页面。": "Select a few slides in the thumbnail pane and right-click Save As. Get a standalone PPTX or PDF, or an Outlook draft — no need to save the whole deck and delete pages.",
+    "下载安装 (离线完整包 · 39MB)": "Download installer (offline bundle · 39MB)",
+    "看看怎么用": "See how it works",
+    "支持 PowerPoint 2016 及更高版本 · Windows · 无需注册登录": "PowerPoint 2016 or newer · Windows · No sign-up required",
+    "项目进展汇报": "Project Status Review",
+    "剪切": "Cut",
+    "复制": "Copy",
+    "新建幻灯片": "New Slide",
+    "另存": "Save As",
+    "隐藏幻灯片": "Hide Slide",
+    "另存为 PPT": "Save as PPTX",
+    "另存为 PDF": "Save as PDF",
+    "邮件发送": "Send by Email",
+    "三种输出，一个右键": "Three outputs, one right-click",
+    "选中页面后按需选择，生成的文件只包含你选中的那几页": "Pick what you need — the output contains only the slides you selected",
+    "把选中页打包成独立 PPTX，通过保存对话框自己决定放哪、叫什么名字。继续编辑、发给同事都方便。": "Package selected slides into a standalone PPTX. Choose where to save it and what to call it. Easy to keep editing or share with colleagues.",
+    "同样只导出选中页，适合定稿分发、打印归档。和 PPTX 一起生成也不用心存两份。": "Export only the selected slides, ideal for final distribution or printing. No need to juggle two full copies.",
+    "自动在 Outlook 里新建草稿，附上 PPTX 和 PDF。你检查收件人和正文后再决定何时发送——插件绝不替你发信。": "Creates a new Outlook draft with both PPTX and PDF attached. You review recipients and body, then send when ready — the add-in never sends mail for you.",
+    "三步装好": "Install in three steps",
+    "一分钟搞定，装完重开一次 PowerPoint 即可": "Takes a minute. Restart PowerPoint once after installing.",
+    "下载安装包": "Download the installer",
+    "下载离线安装包（约 39MB），插件和 VSTO 运行库都已在里面，安装全程不用联网。": "Download the offline bundle (~39MB). The add-in and VSTO runtime are included — no internet needed during setup.",
+    "双击": "Double-click",
+    "。看到「发布者无法验证」时点「更多信息」→「仍要运行」，原因见下方说明。": ". If Windows warns that the publisher is unknown, click More info → Run anyway. See the note below.",
+    "右键就能用": "Right-click and go",
+    "重开一次 PowerPoint，在左侧缩略图上右键，菜单最前面就是「另存」。以后升级直接双击新版安装包覆盖即可，不用卸载。": "Restart PowerPoint, right-click a thumbnail, and Save As is at the top of the menu. To upgrade later, just run the new installer — no uninstall needed.",
+    "关于「发布者无法验证」警告": "About the \"unknown publisher\" warning",
+    "安装包用的是自签名测试证书，没有购买商业代码签名证书，所以 Windows 会弹这个提示。功能不受影响。认准来源是你当前这个页面即可放心安装。": "The installer uses a self-signed test certificate instead of a commercial code-signing certificate, so Windows shows this warning. Functionality is unaffected. As long as you downloaded it from this page, you are fine.",
+    "产品反馈、定制需求、商务合作，欢迎来信": "Feedback, custom builds, or business enquiries — drop me a line",
+    "直接发邮件给我": "Email me directly",
+    "工作日一般 24 小时内回复": "Usually replies within 24 hours on weekdays",
+    "复制后把 # 换成 @ 即可": "Copy it and replace # with @",
+    "PPT 页面另存助手 · 为天天跟 PPT 打交道的人而生": "PPT Page Saver · Built for people who live in PowerPoint"
+  };
+  var TITLE_EN = "PPT Page Saver — Turn selected slides into files";
+  var TITLE_ZH = document.title;
+  var DESC_EN = "PowerPoint add-in: select slides in the thumbnail pane, right-click to save as a standalone PPTX or PDF, or create an Outlook draft. Free, local processing, no uploads.";
+  var DESC_META = document.querySelector('meta[name="description"]');
+  var DESC_ZH = DESC_META ? DESC_META.content : "";
+  var toggle = document.getElementById('langToggle');
+  var download = document.querySelector('.btn-primary');
+  var setupCode = document.querySelector('#install code');
+  var btn = document.getElementById('langToggle');
+
+  function walk(node, fn) {
+    if (node.nodeType === 3) fn(node);
+    else for (var i = 0, c = node.childNodes; i < c.length; i++) walk(c[i], fn);
+  }
+
+  function apply(lang) {
+    var en = lang === 'en';
+    document.documentElement.lang = en ? 'en' : 'zh-CN';
+    walk(document.body, function (node) {
+      if (node._orig === undefined) node._orig = node.nodeValue;
+      if (!en) { node.nodeValue = node._orig; return; }
+      var t = node.nodeValue.trim();
+      if (!t || !DICT[t]) return;
+      node.nodeValue = node.nodeValue.replace(t, DICT[t]);
+    });
+    document.title = en ? TITLE_EN : TITLE_ZH;
+    if (DESC_META) DESC_META.content = en ? DESC_EN : DESC_ZH;
+    if (download) download.href = en
+      ? 'installer/PptPageSaver-Setup-1.0.0.8-en.exe'
+      : 'installer/PptPageSaver-Setup-1.0.0.8.exe';
+    if (setupCode) setupCode.textContent = en
+      ? 'PptPageSaver-Setup-1.0.0.8-en.exe'
+      : 'PptPageSaver-Setup-1.0.0.8.exe';
+    btn.textContent = en ? '中文' : 'EN';
+    try { localStorage.setItem('pps-lang', lang); } catch (e) {}
+  }
+
+  var initial = 'zh';
+  try {
+    var saved = localStorage.getItem('pps-lang');
+    var query = new URLSearchParams(location.search).get('lang');
+    if (query === 'en' || query === 'zh') initial = query;
+    else if (saved === 'en' || saved === 'zh') initial = saved;
+  } catch (e) {}
+  apply(initial);
+  toggle.addEventListener('click', function () {
+    apply(document.documentElement.lang === 'en' ? 'zh' : 'en');
+  });
+})();
+</script>
 </body>
 </html>
