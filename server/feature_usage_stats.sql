@@ -2,7 +2,8 @@
 -- 依赖：先执行 install_stats.sql（加 client_id 列）+ fix_insert_policy.sql（恢复写入）
 
 -- 1) 按功能分组的累计使用次数 + 使用人数
-CREATE OR REPLACE VIEW public.feature_usage AS
+DROP VIEW IF EXISTS public.feature_usage;
+CREATE VIEW public.feature_usage AS
 SELECT
   event,
   count(*)                       AS total_calls,
@@ -16,7 +17,8 @@ GROUP BY event
 ORDER BY total_calls DESC;
 
 -- 2) 按天统计的趋势（最近 30 天）
-CREATE OR REPLACE VIEW public.daily_usage AS
+DROP VIEW IF EXISTS public.daily_usage;
+CREATE VIEW public.daily_usage AS
 SELECT
   created_at::date               AS usage_date,
   event,
@@ -28,8 +30,10 @@ WHERE event <> 'install'
 GROUP BY created_at::date, event
 ORDER BY usage_date DESC, calls DESC;
 
--- 3) 总览（覆盖 install_stats，增加总调用次数）
-CREATE OR REPLACE VIEW public.install_stats AS
+-- 3) 总览（先删再建：PostgreSQL 不允许 CREATE OR REPLACE VIEW 改列顺序/名字，
+--    否则报 42P16 cannot change name of view column）
+DROP VIEW IF EXISTS public.install_stats;
+CREATE VIEW public.install_stats AS
 SELECT
   (SELECT count(DISTINCT client_id) FROM public.usage_log WHERE event = 'install')  AS total_installs,
   (SELECT count(DISTINCT client_id) FROM public.usage_log WHERE event <> 'install') AS active_clients,
