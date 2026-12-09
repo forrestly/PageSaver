@@ -5,7 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>PPT 页面另存助手 — 选中的页面，一键成文件</title>
 <meta name="description" content="PowerPoint 插件：在左侧缩略图选中页面，右键另存为独立 PPTX / PDF，或直接进 Outlook 草稿。免费、本地处理、不上传文档。">
-<link rel="canonical" href="https://forrestly.gitee.io/PageSaver/">
+<meta name="keywords" content="PPT拆页, PPT页面另存, PPT只保存几页, PPT导出选中幻灯片, PowerPoint选中页另存, PPT另存为PDF, PPT拆分工具, PPT单页导出, PowerPoint插件, 免费PPT工具, 本地处理不上传, PageSaver PPT拆页助手">
+<link rel="canonical" href="https://forrestly.github.io/PageSaver/">
+<link rel="icon" type="image/x-icon" href="favicon.ico">
 <style>
   :root{
     --ink:#231F20; --red:#E20000; --red-dark:#B80000;
@@ -287,6 +289,9 @@
   var DESC_EN = "PowerPoint add-in: select slides in the thumbnail pane, right-click to save as a standalone PPTX or PDF, or create an Outlook draft. Free, local processing, no uploads.";
   var DESC_META = document.querySelector('meta[name="description"]');
   var DESC_ZH = DESC_META ? DESC_META.content : "";
+  var KEY_EN = "extract slides from ppt, save selected slides powerpoint, ppt split tool, powerpoint add-in, export selected slides pdf, ppt page saver, free powerpoint plugin, save slides as pptx";
+  var KEY_META = document.querySelector('meta[name="keywords"]');
+  var KEY_ZH = KEY_META ? KEY_META.content : "";
   var toggle = document.getElementById('langToggle');
   var download = document.querySelector('.btn-primary');
   var setupCode = document.querySelector('#install code');
@@ -309,6 +314,7 @@
     });
     document.title = en ? TITLE_EN : TITLE_ZH;
     if (DESC_META) DESC_META.content = en ? DESC_EN : DESC_ZH;
+    if (KEY_META) KEY_META.content = en ? KEY_EN : KEY_ZH;
     if (download) download.href = en
       ? 'installer/PptPageSaver-1.0.0.10-en-lite.zip'
       : 'installer/PptPageSaver-1.0.0.10-zh-lite.zip';
